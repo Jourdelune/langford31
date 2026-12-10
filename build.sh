@@ -21,6 +21,7 @@ else
 fi
 echo "architecture : $ARCH"
 nvcc -O3 $ARCH                   -o langford6 langford6.cu    # reference
+nvcc -O3 $ARCH -std=c++17       -o langford8 langford8.cu 2>/dev/null || true   # odd-gap shift, cf. LANGFORD8.md
 nvcc -O3 $ARCH -maxrregcount 32  -o langford5 langford5.cu 2>/dev/null || true
 nvcc -O3 $ARCH                   -o langford4 langford4.cu 2>/dev/null || true
 nvcc -O3 $ARCH                   -o langford3 langford3.cu 2>/dev/null || true
@@ -28,6 +29,7 @@ for f in oe_check oe_ref oe_ref2 pfaff_test pfaff_zk fiber zfrac single powersum
   [ -f $f.c ] && gcc -O2 -o $f $f.c -lm 2>/dev/null || true
 done
 [ -f dpstates.cpp ] && g++ -O2 -o dpstates dpstates.cpp -lm 2>/dev/null || true
+[ -f l8_ref.cpp ] && g++ -O2 -std=c++17 -pthread -o l8_ref l8_ref.cpp 2>/dev/null || true
 [ -f struct.c ] && gcc -O2 -o struct struct.c -lm 2>/dev/null || true
 [ -f toeplitz.c ] && gcc -O2 -o toeplitz toeplitz.c 2>/dev/null || true
 [ -f partial.c ] && gcc -O2 -o partial partial.c 2>/dev/null || true
